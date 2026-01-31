@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Bakery</title>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="author" content="">
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-KK94CHFLLe+nY2dmCWGMq91rCGa5gtU4mk92HdvYe+M/SXH301p5ILy+dN9+nJOZ" crossorigin="anonymous">
+    <link rel="stylesheet" type="text/css" href="css/vendor.css">
+    <link rel="stylesheet" type="text/css" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Open+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+
+  </head>
+  <body>
+
+
+    <style>
+
+      .delete-btn {
+  background-color: #93917C;
+  border-radius: 10px;
+  border: none;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-weight: bold;
+}
+.delete-btn:hover{
+  background-color: #F6BE00;
+
+}
+
+  table {
+    width: 100%;
+    border-collapse: separate; /* important for spacing */
+    border-spacing: 0 5px; /* vertical space between rows */
+    font-family: Arial, sans-serif;
+  }
+
+  thead {
+    background-color: #F6BE00;
+  }
+
+  thead th {
+    padding: 5px;
+    text-align: left;
+  }
+
+  tbody tr {
+    background-color: #f9f9f9;
+    border-radius: 8px;
+  }
+
+  tbody tr td {
+    padding: 5px;
+  }
+
+  tfoot td {
+    padding: 5px;
+    font-weight: bold;
+    text-align: right;
+  }
+</style>
+
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+      <defs>
+        <symbol xmlns="http://www.w3.org/2000/svg" id="link" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M12 19a1 1 0 1 0-1-1a1 1 0 0 0 1 1Zm5 0a1 1 0 1 0-1-1a1 1 0 0 0 1 1Zm0-4a1 1 0 1 0-1-1a1 1 0 0 0 1 1Zm-5 0a1 1 0 1 0-1-1a1 1 0 0 0 1 1Zm7-12h-1V2a1 1 0 0 0-2 0v1H8V2a1 1 0 0 0-2 0v1H5a3 3 0 0 0-3 3v14a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3V6a3 3 0 0 0-3-3Zm1 17a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9h16Zm0-11H4V6a1 1 0 0 1 1-1h1v1a1 1 0 0 0 2 0V5h8v1a1 1 0 0 0 2 0V5h1a1 1 0 0 1 1 1ZM7 15a1 1 0 1 0-1-1a1 1 0 0 0 1 1Zm0 4a1 1 0 1 0-1-1a1 1 0 0 0 1 1Z"/>
+        </symbol>
+        <symbol xmlns="http://www.w3.org/2000/svg" id="arrow-right" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M17.92 11.62a1 1 0 0 0-.21-.33l-5-5a1 1 0 0 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1 1 0 0 0 0 1.42a1 1 0 0 0 1.42 0l5-5a1 1 0 0 0 .21-.33a1 1 0 0 0 0-.76Z"/>
+        </symbol>
+        <symbol xmlns="http://www.w3.org/2000/svg" id="category" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M19 5.5h-6.28l-.32-1a3 3 0 0 0-2.84-2H5a3 3 0 0 0-3 3v13a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-10a3 3 0 0 0-3-3Zm1 13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-13a1 1 0 0 1 1-1h4.56a1 1 0 0 1 .95.68l.54 1.64a1 1 0 0 0 .95.68h7a1 1 0 0 1 1 1Z"/>
+        </symbol>
+        <symbol xmlns="http://www.w3.org/2000/svg" id="calendar" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M19 4h-2V3a1 1 0 0 0-2 0v1H9V3a1 1 0 0 0-2 0v1H5a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3Zm1 15a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-7h16Zm0-9H4V7a1 1 0 0 1 1-1h2v1a1 1 0 0 0 2 0V6h6v1a1 1 0 0 0 2 0V6h2a1 1 0 0 1 1 1Z"/>
+        </symbol>
+        <symbol xmlns="http://www.w3.org/2000/svg" id="heart" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M20.16 4.61A6.27 6.27 0 0 0 12 4a6.27 6.27 0 0 0-8.16 9.48l7.45 7.45a1 1 0 0 0 1.42 0l7.45-7.45a6.27 6.27 0 0 0 0-8.87Zm-1.41 7.46L12 18.81l-6.75-6.74a4.28 4.28 0 0 1 3-7.3a4.25 4.25 0 0 1 3 1.25a1 1 0 0 0 1.42 0a4.27 4.27 0 0 1 6 6.05Z"/>
+        </symbol>
+        <symbol xmlns="http://www.w3.org/2000/svg" id="plus" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M19 11h-6V5a1 1 0 0 0-2 0v6H5a1 1 0 0 0 0 2h6v6a1 1 0 0 0 2 0v-6h6a1 1 0 0 0 0-2Z"/>
+        </symbol>
+        <symbol xmlns="http://www.w3.org/2000/svg" id="minus" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M19 11H5a1 1 0 0 0 0 2h14a1 1 0 0 0 0-2Z"/>
+        </symbol>
+        <symbol xmlns="http://www.w3.org/2000/svg" id="cart" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M8.5 19a1.5 1.5 0 1 0 1.5 1.5A1.5 1.5 0 0 0 8.5 19ZM19 16H7a1 1 0 0 1 0-2h8.491a3.013 3.013 0 0 0 2.885-2.176l1.585-5.55A1 1 0 0 0 19 5H6.74a3.007 3.007 0 0 0-2.82-2H3a1 1 0 0 0 0 2h.921a1.005 1.005 0 0 1 .962.725l.155.545v.005l1.641 5.742A3 3 0 0 0 7 18h12a1 1 0 0 0 0-2Zm-1.326-9l-1.22 4.274a1.005 1.005 0 0 1-.963.726H8.754l-.255-.892L7.326 7ZM16.5 19a1.5 1.5 0 1 0 1.5 1.5a1.5 1.5 0 0 0-1.5-1.5Z"/>
+        </symbol>
+        <symbol xmlns="http://www.w3.org/2000/svg" id="check" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M18.71 7.21a1 1 0 0 0-1.42 0l-7.45 7.46l-3.13-3.14A1 1 0 1 0 5.29 13l3.84 3.84a1 1 0 0 0 1.42 0l8.16-8.16a1 1 0 0 0 0-1.47Z"/>
+        </symbol>
+        <symbol xmlns="http://www.w3.org/2000/svg" id="trash" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M10 18a1 1 0 0 0 1-1v-6a1 1 0 0 0-2 0v6a1 1 0 0 0 1 1ZM20 6h-4V5a3 3 0 0 0-3-3h-2a3 3 0 0 0-3 3v1H4a1 1 0 0 0 0 2h1v11a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V8h1a1 1 0 0 0 0-2ZM10 5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v1h-4Zm7 14a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V8h10Zm-3-1a1 1 0 0 0 1-1v-6a1 1 0 0 0-2 0v6a1 1 0 0 0 1 1Z"/>
+        </symbol>
+        <symbol xmlns="http://www.w3.org/2000/svg" id="star-outline" viewBox="0 0 15 15">
+          <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d="M7.5 9.804L5.337 11l.413-2.533L4 6.674l2.418-.37L7.5 4l1.082 2.304l2.418.37l-1.75 1.793L9.663 11L7.5 9.804Z"/>
+        </symbol>
+        <symbol xmlns="http://www.w3.org/2000/svg" id="star-solid" viewBox="0 0 15 15">
+          <path fill="currentColor" d="M7.953 3.788a.5.5 0 0 0-.906 0L6.08 5.85l-2.154.33a.5.5 0 0 0-.283.843l1.574 1.613l-.373 2.284a.5.5 0 0 0 .736.518l1.92-1.063l1.921 1.063a.5.5 0 0 0 .736-.519l-.373-2.283l1.574-1.613a.5.5 0 0 0-.283-.844L8.921 5.85l-.968-2.062Z"/>
+        </symbol>
+        <symbol xmlns="http://www.w3.org/2000/svg" id="search" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M21.71 20.29L18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a1 1 0 0 0 1.42 0a1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 7-7a7 7 0 0 1-7 7Z"/>
+        </symbol>
+        <symbol xmlns="http://www.w3.org/2000/svg" id="user" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M15.71 12.71a6 6 0 1 0-7.42 0a10 10 0 0 0-6.22 8.18a1 1 0 0 0 2 .22a8 8 0 0 1 15.9 0a1 1 0 0 0 1 .89h.11a1 1 0 0 0 .88-1.1a10 10 0 0 0-6.25-8.19ZM12 12a4 4 0 1 1 4-4a4 4 0 0 1-4 4Z"/>
+        </symbol>
+        <symbol xmlns="http://www.w3.org/2000/svg" id="close" viewBox="0 0 15 15">
+          <path fill="currentColor" d="M7.953 3.788a.5.5 0 0 0-.906 0L6.08 5.85l-2.154.33a.5.5 0 0 0-.283.843l1.574 1.613l-.373 2.284a.5.5 0 0 0 .736.518l1.92-1.063l1.921 1.063a.5.5 0 0 0 .736-.519l-.373-2.283l1.574-1.613a.5.5 0 0 0-.283-.844L8.921 5.85l-.968-2.062Z"/>
+        </symbol>
+      </defs>
+    </svg>
+
+    <div class="preloader-wrapper">
+      <div class="preloader">
+      </div>
+    </div>
+
+    <div class="offcanvas offcanvas-end" data-bs-scroll="true" tabindex="-1" id="offcanvasCart" aria-labelledby="My Cart">
+      <div class="offcanvas-header justify-content-center">
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+      </div>
+      <div class="offcanvas-body">
+        <div class="order-md-last">
+          <h4 class="d-flex justify-content-between align-items-center mb-3">
+            <span class="text-primary">Your cart</span>
+            <span class="badge bg-primary rounded-pill cart-count">0</span>
+          </h4>
+         <table>
+  <thead>
+    <tr>
+      
+      <th >Image</th>
+      <th >Item</th>
+      <th >Price</th>
+    
+      <th >Qty</th>
+      
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody id="cart-table-body"></tbody>
+  <tfoot>
+    <tr>
+      <td colspan="3" style="text-align: left;"><strong>Grand Total:</strong></td>
+      <td id="grand-total">₱0.00</td>
+      <td></td>
+    </tr>
+  </tfoot>
+</table>
+
+
+<form>
+    <div class="row">
+      <div class="mb-3">
+        <label for="name" class="form-label">Full Name</label>
+        <input type="text" class="form-control form-control-lg" id="fullname" placeholder="Full Name">
+      </div>
+      <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input type="email" class="form-control form-control-lg" id="email" placeholder="Email">
+      </div>
+
+      <div class="mb-3">
+        <label for="phone" class="form-label">Phone Number</label>
+        <input type="text" class="form-control form-control-lg" id="phone" placeholder="Phone No.">
+      </div>
+      <div class="mb-3">
+        <label for="bread" class="form-label">Address</label>
+        <input type="text" class="form-control form-control-lg" id="address" placeholder="Address">
+      </div>
+
+      
+    </div>
+  </form>
+  
+          <button id="submit" class="w-100 btn btn-primary btn-lg" type="submit">Continue to checkout</button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="offcanvas offcanvas-end" data-bs-scroll="true" tabindex="-1" id="offcanvasSearch" aria-labelledby="Search">
+      <div class="offcanvas-header justify-content-center">
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+      </div>
+      <div class="offcanvas-body">
+        <div class="order-md-last">
+          <h4 class="d-flex justify-content-between align-items-center mb-3">
+            <span class="text-primary">Search</span>
+          </h4>
+          <form role="search" action="index.html" method="get" class="d-flex mt-3 gap-0">
+            <input class="form-control rounded-start rounded-0 bg-light" type="email" placeholder="What are you looking for?" aria-label="What are you looking for?">
+            <button class="btn btn-dark rounded-end rounded-0" type="submit">Search</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <header>
+      <div class="container-fluid">
+        <div class="row py-3 border-bottom">
+          
+          <div class="col-sm-4 col-lg-3 text-center text-sm-start">
+            <div class="main-logo">
+              <a href="index.html">
+                <img style="height: 50px; width: 50px; border-radius: 50px;" src="img/bakery.jpg" alt="logo" class="img-fluid">
+              </a>
+            </div>
+          </div>
+          
+          <div class="col-sm-6 offset-sm-2 offset-md-0 col-lg-5 d-none d-lg-block">
+           
+          </div>
+          
+          <div class="col-sm-8 col-lg-4 d-flex justify-content-end gap-5 align-items-center mt-4 mt-sm-0 justify-content-center justify-content-sm-end">
+           
+
+            <ul class="d-flex justify-content-end list-unstyled m-0">
+              <li>
+                <a href="login.html" class="rounded-circle bg-light p-2 mx-1">
+                  <svg width="24" height="24" viewBox="0 0 24 24"><use xlink:href="#user"></use></svg>
+                </a>
+              </li>
+             
+              <li class="d-lg-none">
+                <a href="#" class="rounded-circle bg-light p-2 mx-1" data-bs-toggle="offcanvas" data-bs-target="#offcanvasCart" aria-controls="offcanvasCart">
+                  <svg width="24" height="24" viewBox="0 0 24 24"><use xlink:href="#cart"></use></svg>
+                </a>
+              </li>
+            
+            </ul>
+
+            <div class="cart text-end d-none d-lg-block dropdown">
+              <button class="border-0 bg-transparent d-flex flex-column gap-2 lh-1" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasCart" aria-controls="offcanvasCart">
+                <span class="fs-6 text-muted dropdown-toggle">Your Cart</span>
+                
+                
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <div class="container-fluid">
+        <div class="row py-3">
+          <div class="d-flex  justify-content-center justify-content-sm-between align-items-center">
+            <nav class="main-menu d-flex navbar navbar-expand-lg">
+
+              <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar"
+                aria-controls="offcanvasNavbar">
+                <span class="navbar-toggler-icon"></span>
+              </button>
+
+              <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+
+                <div class="offcanvas-header justify-content-center">
+                  <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                </div>
+
+                <div class="offcanvas-body">
+              
+                  
+              
+                  <ul class="navbar-nav justify-content-end menu-list list-unstyled d-flex gap-md-3 mb-0">
+                    <li class="nav-item active">
+                      <a href="index.html" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                      <a href="#notavailable" class="nav-link">Now Available</a>
+                    </li>
+                    <li class="nav-item">
+                      <a href="#new" class="nav-link">New</a>
+                    </li>
+                    <li class="nav-item">
+                      <a href="#bestseller" class="nav-link">Best Seller</a>
+                    </li>
+                    
+                    <li class="nav-item">
+                      <a href="ordernow.html" class="nav-link">Order Now</a>
+                    </li>
+                    <li class="nav-item">
+                      <a href="#contact" class="nav-link">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                      <a href="#about" class="nav-link">About Us</a>
+                    </li>
+                  </ul>
+                
+                </div>
+
+              </div>
+          </div>
+        </div>
+      </div>
+    </header>
+    
+    
+
+
+
+
+
+    <section id="new" class="py-5">
+      <div class="container-fluid">
+        
+        <div class="row">
+          <div class="col-md-12">
+
+            <div class="bootstrap-tabs product-tabs">
+             
+              <div class="tab-content" id="nav-tabContent">
+                <div class="tab-pane fade show active" id="nav-all" role="tabpanel" aria-labelledby="nav-all-tab">
+
+                  <div class="product-grid row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-5">
+
+                    <div class="col">
+                      <div class="product-item">
+                        <a href="#" class="btn-wishlist"><svg width="24" height="24"><use xlink:href="#heart"></use></svg></a>
+                        <figure>
+                          <a href="index.html" title="Product Title">
+                            <img style="width: 260px; height: 300px; border-radius: 15px;" src="images/ensaymada.png"  class="tab-image">
+                          </a>
+                        </figure>
+                        <h3>Ensaymada</h3>
+                        <span class="price">₱ 10.00</span>
+                        <div class="d-flex align-items-center justify-content-between">
+                          <div class="input-group product-qty">
+                              <span class="input-group-btn">
+                                  <button type="button" class="quantity-left-minus btn btn-danger btn-number" data-type="minus">
+                                    <svg width="16" height="16"><use xlink:href="#minus"></use></svg>
+                                  </button>
+                              </span>
+                              <input type="text" id="quantity" name="quantity" class="form-control input-number" value="1">
+                              <span class="input-group-btn">
+                                  <button type="button" class="quantity-right-plus btn btn-success btn-number" data-type="plus">
+                                      <svg width="16" height="16"><use xlink:href="#plus"></use></svg>
+                                  </button>
+                              </span>
+                          </div>
+                          <a href="#" class="nav-link add-to-cart" data-id="ensaymada" data-name="Ensaymada" data-price="10">Add to Cart</a>
+
+                        </div>
+                      </div>
+                    </div>
+
+
+
+
+                  
+                    <div class="col">
+                      <div class="product-item">
+                        <a href="#" class="btn-wishlist"><svg width="24" height="24"><use xlink:href="#heart"></use></svg></a>
+                        <figure>
+                          <a href="index.html" title="Product Title">
+                            <img style="width: 260px; height: 300px; border-radius: 15px;" src="img/pandesal.jpg"  class="tab-image">
+                          </a>
+                        </figure>
+                        <h3>Pandesal</h3>
+                        <span class="price">₱ 5.00</span>
+                        <div class="d-flex align-items-center justify-content-between">
+                          <div class="input-group product-qty">
+                              <span class="input-group-btn">
+                                  <button type="button" class="quantity-left-minus btn btn-danger btn-number" data-type="minus">
+                                    <svg width="16" height="16"><use xlink:href="#minus"></use></svg>
+                                  </button>
+                              </span>
+                              <input type="text" id="quantity" name="quantity" class="form-control input-number" value="1">
+                              <span class="input-group-btn">
+                                  <button type="button" class="quantity-right-plus btn btn-success btn-number" data-type="plus">
+                                      <svg width="16" height="16"><use xlink:href="#plus"></use></svg>
+                                  </button>
+                              </span>
+                          </div>
+                          <a href="#" class="nav-link add-to-cart" data-id="pandesal" data-name="Pandesal" data-price="5">Add to Cart</a>
+
+                        </div>
+                      </div>
+                    </div>
+
+                      <div class="col">
+                      <div class="product-item">
+                        <a href="#" class="btn-wishlist"><svg width="24" height="24"><use xlink:href="#heart"></use></svg></a>
+                        <figure>
+                          <a href="index.html" title="Product Title">
+                            <img style="width: 260px; height: 300px; border-radius: 15px;" src="img/images.jpg"  class="tab-image">
+                          </a>
+                        </figure>
+                        <h3>Spanish</h3>
+                        <span class="price">₱ 10.00</span>
+                        <div class="d-flex align-items-center justify-content-between">
+                          <div class="input-group product-qty">
+                              <span class="input-group-btn">
+                                  <button type="button" class="quantity-left-minus btn btn-danger btn-number" data-type="minus">
+                                    <svg width="16" height="16"><use xlink:href="#minus"></use></svg>
+                                  </button>
+                              </span>
+                              <input type="text" id="quantity" name="quantity" class="form-control input-number" value="1">
+                              <span class="input-group-btn">
+                                  <button type="button" class="quantity-right-plus btn btn-success btn-number" data-type="plus">
+                                      <svg width="16" height="16"><use xlink:href="#plus"></use></svg>
+                                  </button>
+                              </span>
+                          </div>
+                          <a href="#" class="nav-link add-to-cart" data-id="spanishbread" data-name="Spanish" data-price="10">Add to Cart</a>
+
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col">
+                      <div class="product-item">
+                        <a href="#" class="btn-wishlist"><svg width="24" height="24"><use xlink:href="#heart"></use></svg></a>
+                        <figure>
+                          <a href="index.html" title="Product Title">
+                            <img style="width: 260px; height: 300px; border-radius: 15px;" src="img/pandecoco.jpg"  class="tab-image">
+                          </a>
+                        </figure>
+                        <h3>Pan De Coco</h3>
+                        <span class="price">₱ 10.00</span>
+                        <div class="d-flex align-items-center justify-content-between">
+                          <div class="input-group product-qty">
+                              <span class="input-group-btn">
+                                  <button type="button" class="quantity-left-minus btn btn-danger btn-number" data-type="minus">
+                                    <svg width="16" height="16"><use xlink:href="#minus"></use></svg>
+                                  </button>
+                              </span>
+                              <input type="text" id="quantity" name="quantity" class="form-control input-number" value="1">
+                              <span class="input-group-btn">
+                                  <button type="button" class="quantity-right-plus btn btn-success btn-number" data-type="plus">
+                                      <svg width="16" height="16"><use xlink:href="#plus"></use></svg>
+                                  </button>
+                              </span>
+                          </div>
+                          <a href="#" class="nav-link add-to-cart" data-id="pandecoco" data-name="Pan De Coco" data-price="10">Add to Cart</a>
+
+                        </div>
+                      </div>
+                    </div>
+
+                     <div class="col">
+                      <div class="product-item">
+                        <a href="#" class="btn-wishlist"><svg width="24" height="24"><use xlink:href="#heart"></use></svg></a>
+                        <figure>
+                          <a href="index.html" title="Product Title">
+                            <img style="width: 260px; height: 300px; border-radius: 15px;" src="img/buko.jpg"  class="tab-image">
+                          </a>
+                        </figure>
+                        <h3>Buko Pie</h3>
+                        <span class="price">₱ 10.00</span>
+                        <div class="d-flex align-items-center justify-content-between">
+                          <div class="input-group product-qty">
+                              <span class="input-group-btn">
+                                  <button type="button" class="quantity-left-minus btn btn-danger btn-number" data-type="minus">
+                                    <svg width="16" height="16"><use xlink:href="#minus"></use></svg>
+                                  </button>
+                              </span>
+                              <input type="text" id="quantity" name="quantity" class="form-control input-number" value="1">
+                              <span class="input-group-btn">
+                                  <button type="button" class="quantity-right-plus btn btn-success btn-number" data-type="plus">
+                                      <svg width="16" height="16"><use xlink:href="#plus"></use></svg>
+                                  </button>
+                              </span>
+                          </div>
+                          <a href="#" class="nav-link add-to-cart" data-id="bukopie" data-name="Buko Pie" data-price="10">Add to Cart</a>
+
+                        </div>
+                      </div>
+                    </div>
+
+                     <div class="col">
+                      <div class="product-item">
+                        <a href="#" class="btn-wishlist"><svg width="24" height="24"><use xlink:href="#heart"></use></svg></a>
+                        <figure>
+                          <a href="index.html" title="Product Title">
+                            <img style="width: 260px; height: 300px; border-radius: 15px;" src="img/cheeseroll.jpg"  class="tab-image">
+                          </a>
+                        </figure>
+                        <h3>Cheese Roll</h3>
+                        <span class="price">₱ 10.00</span>
+                        <div class="d-flex align-items-center justify-content-between">
+                          <div class="input-group product-qty">
+                              <span class="input-group-btn">
+                                  <button type="button" class="quantity-left-minus btn btn-danger btn-number" data-type="minus">
+                                    <svg width="16" height="16"><use xlink:href="#minus"></use></svg>
+                                  </button>
+                              </span>
+                              <input type="text" id="quantity" name="quantity" class="form-control input-number" value="1">
+                              <span class="input-group-btn">
+                                  <button type="button" class="quantity-right-plus btn btn-success btn-number" data-type="plus">
+                                      <svg width="16" height="16"><use xlink:href="#plus"></use></svg>
+                                  </button>
+                              </span>
+                          </div>
+                          <a href="#" class="nav-link add-to-cart" data-id="cheesebread" data-name="Cheese Bread" data-price="10">Add to Cart</a>
+                        </div>
+                      </div>
+                    </div>
+
+
+                    <div class="col">
+                      <div class="product-item">
+                        <a href="#" class="btn-wishlist"><svg width="24" height="24"><use xlink:href="#heart"></use></svg></a>
+                        <figure>
+                          <a href="index.html" title="Product Title">
+                            <img style="width: 260px; height: 300px; border-radius: 15px;" src="img/hopia.jpg"  class="tab-image">
+                          </a>
+                        </figure>
+                        <h3>Hopia</h3>
+                        <span class="price">₱ 10.00</span>
+                        <div class="d-flex align-items-center justify-content-between">
+                          <div class="input-group product-qty">
+                              <span class="input-group-btn">
+                                  <button type="button" class="quantity-left-minus btn btn-danger btn-number" data-type="minus">
+                                    <svg width="16" height="16"><use xlink:href="#minus"></use></svg>
+                                  </button>
+                              </span>
+                              <input type="text" id="quantity" name="quantity" class="form-control input-number" value="1">
+                              <span class="input-group-btn">
+                                  <button type="button" class="quantity-right-plus btn btn-success btn-number" data-type="plus">
+                                      <svg width="16" height="16"><use xlink:href="#plus"></use></svg>
+                                  </button>
+                              </span>
+                          </div>
+                          <a href="#" class="nav-link add-to-cart" data-id="hopia" data-name="Hopia" data-price="10">Add to Cart</a>
+                        </div>
+                      </div>
+                    </div>
+
+                     <div class="col">
+                      <div class="product-item">
+                        <a href="#" class="btn-wishlist"><svg width="24" height="24"><use xlink:href="#heart"></use></svg></a>
+                        <figure>
+                          <a href="index.html" title="Product Title">
+                            <img style="width: 260px; height: 300px; border-radius: 15px;" src="img/mamon.jpg"  class="tab-image">
+                          </a>
+                        </figure>
+                        <h3>Mamon</h3>
+                        <span class="price">₱ 10.00</span>
+                        <div class="d-flex align-items-center justify-content-between">
+                          <div class="input-group product-qty">
+                              <span class="input-group-btn">
+                                  <button type="button" class="quantity-left-minus btn btn-danger btn-number" data-type="minus">
+                                    <svg width="16" height="16"><use xlink:href="#minus"></use></svg>
+                                  </button>
+                              </span>
+                              <input type="text" id="quantity" name="quantity" class="form-control input-number" value="1">
+                              <span class="input-group-btn">
+                                  <button type="button" class="quantity-right-plus btn btn-success btn-number" data-type="plus">
+                                      <svg width="16" height="16"><use xlink:href="#plus"></use></svg>
+                                  </button>
+                              </span>
+                          </div>
+                          <a href="#" class="nav-link add-to-cart" data-id="mamon" data-name="Mamon" data-price="10">Add to Cart</a>
+                        </div>
+                      </div>
+                    </div>
+
+                     <div class="col">
+                      <div class="product-item">
+                        <a href="#" class="btn-wishlist"><svg width="24" height="24"><use xlink:href="#heart"></use></svg></a>
+                        <figure>
+                          <a href="index.html" title="Product Title">
+                            <img style="width: 260px; height: 300px; border-radius: 15px;" src="img/monay.jpg"  class="tab-image">
+                          </a>
+                        </figure>
+                        <h3>Monay</h3>
+                        <span class="price">₱ 10.00</span>
+                        <div class="d-flex align-items-center justify-content-between">
+                          <div class="input-group product-qty">
+                              <span class="input-group-btn">
+                                  <button type="button" class="quantity-left-minus btn btn-danger btn-number" data-type="minus">
+                                    <svg width="16" height="16"><use xlink:href="#minus"></use></svg>
+                                  </button>
+                              </span>
+                              <input type="text" id="quantity" name="quantity" class="form-control input-number" value="1">
+                              <span class="input-group-btn">
+                                  <button type="button" class="quantity-right-plus btn btn-success btn-number" data-type="plus">
+                                      <svg width="16" height="16"><use xlink:href="#plus"></use></svg>
+                                  </button>
+                              </span>
+                          </div>
+                          <a href="#" class="nav-link add-to-cart" data-id="monay" data-name="Monay" data-price="10">Add to Cart</a>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col">
+                      <div class="product-item">
+                        <a href="#" class="btn-wishlist"><svg width="24" height="24"><use xlink:href="#heart"></use></svg></a>
+                        <figure>
+                          <a href="index.html" title="Product Title">
+                            <img style="width: 260px; height: 300px; border-radius: 15px;" src="img/ubepandesal.jpg"  class="tab-image">
+                          </a>
+                        </figure>
+                        <h3>Ube Pandesal</h3>
+                        <span class="price">₱ 10.00</span>
+                        <div class="d-flex align-items-center justify-content-between">
+                          <div class="input-group product-qty">
+                              <span class="input-group-btn">
+                                  <button type="button" class="quantity-left-minus btn btn-danger btn-number" data-type="minus">
+                                    <svg width="16" height="16"><use xlink:href="#minus"></use></svg>
+                                  </button>
+                              </span>
+                              <input type="text" id="quantity" name="quantity" class="form-control input-number" value="1">
+                              <span class="input-group-btn">
+                                  <button type="button" class="quantity-right-plus btn btn-success btn-number" data-type="plus">
+                                      <svg width="16" height="16"><use xlink:href="#plus"></use></svg>
+                                  </button>
+                              </span>
+                          </div>
+                          <a href="#" class="nav-link add-to-cart" data-id="ubepandesal" data-name="Ube Pandesal" data-price="10">Add to Cart</a>
+                        </div>
+                      </div>
+                    </div>
+
+
+
+
+
+                   <div class="col">
+                      <div class="product-item">
+                        <a href="#" class="btn-wishlist"><svg width="24" height="24"><use xlink:href="#heart"></use></svg></a>
+                        <figure>
+                          <a href="index.html" title="Product Title">
+                            <img style="width: 260px; height: 300px; border-radius: 15px;" src="images/ensaymada.png"  class="tab-image">
+                          </a>
+                        </figure>
+                        <h3>Ensaymada</h3>
+                        <span class="price">₱ 10.00</span>
+                        <div class="d-flex align-items-center justify-content-between">
+                          <div class="input-group product-qty">
+                              <span class="input-group-btn">
+                                  <button type="button" class="quantity-left-minus btn btn-danger btn-number" data-type="minus">
+                                    <svg width="16" height="16"><use xlink:href="#minus"></use></svg>
+                                  </button>
+                              </span>
+                              <input type="text" id="quantity" name="quantity" class="form-control input-number" value="1">
+                              <span class="input-group-btn">
+                                  <button type="button" class="quantity-right-plus btn btn-success btn-number" data-type="plus">
+                                      <svg width="16" height="16"><use xlink:href="#plus"></use></svg>
+                                  </button>
+                              </span>
+                          </div>
+                          <a href="#" class="nav-link add-to-cart" data-id="ensaymada" data-name="Ensaymada" data-price="10">Add to Cart</a>
+
+                        </div>
+                      </div>
+                    </div>
+
+
+
+
+                  
+                    <div class="col">
+                      <div class="product-item">
+                        <a href="#" class="btn-wishlist"><svg width="24" height="24"><use xlink:href="#heart"></use></svg></a>
+                        <figure>
+                          <a href="index.html" title="Product Title">
+                            <img style="width: 260px; height: 300px; border-radius: 15px;" src="img/pandesal.jpg"  class="tab-image">
+                          </a>
+                        </figure>
+                        <h3>Pandesal</h3>
+                        <span class="price">₱ 5.00</span>
+                        <div class="d-flex align-items-center justify-content-between">
+                          <div class="input-group product-qty">
+                              <span class="input-group-btn">
+                                  <button type="button" class="quantity-left-minus btn btn-danger btn-number" data-type="minus">
+                                    <svg width="16" height="16"><use xlink:href="#minus"></use></svg>
+                                  </button>
+                              </span>
+                              <input type="text" id="quantity" name="quantity" class="form-control input-number" value="1">
+                              <span class="input-group-btn">
+                                  <button type="button" class="quantity-right-plus btn btn-success btn-number" data-type="plus">
+                                      <svg width="16" height="16"><use xlink:href="#plus"></use></svg>
+                                  </button>
+                              </span>
+                          </div>
+                          <a href="#" class="nav-link add-to-cart" data-id="pandesal" data-name="Pandesal" data-price="5">Add to Cart</a>
+
+                        </div>
+                      </div>
+                    </div>
+
+                      <div class="col">
+                      <div class="product-item">
+                        <a href="#" class="btn-wishlist"><svg width="24" height="24"><use xlink:href="#heart"></use></svg></a>
+                        <figure>
+                          <a href="index.html" title="Product Title">
+                            <img style="width: 260px; height: 300px; border-radius: 15px;" src="img/images.jpg"  class="tab-image">
+                          </a>
+                        </figure>
+                        <h3>Spanish</h3>
+                        <span class="price">₱ 10.00</span>
+                        <div class="d-flex align-items-center justify-content-between">
+                          <div class="input-group product-qty">
+                              <span class="input-group-btn">
+                                  <button type="button" class="quantity-left-minus btn btn-danger btn-number" data-type="minus">
+                                    <svg width="16" height="16"><use xlink:href="#minus"></use></svg>
+                                  </button>
+                              </span>
+                              <input type="text" id="quantity" name="quantity" class="form-control input-number" value="1">
+                              <span class="input-group-btn">
+                                  <button type="button" class="quantity-right-plus btn btn-success btn-number" data-type="plus">
+                                      <svg width="16" height="16"><use xlink:href="#plus"></use></svg>
+                                  </button>
+                              </span>
+                          </div>
+                          <a href="#" class="nav-link add-to-cart" data-id="spanishbread" data-name="Spanish" data-price="10">Add to Cart</a>
+
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col">
+                      <div class="product-item">
+                        <a href="#" class="btn-wishlist"><svg width="24" height="24"><use xlink:href="#heart"></use></svg></a>
+                        <figure>
+                          <a href="index.html" title="Product Title">
+                            <img style="width: 260px; height: 300px; border-radius: 15px;" src="img/pandecoco.jpg"  class="tab-image">
+                          </a>
+                        </figure>
+                        <h3>Pan De Coco</h3>
+                        <span class="price">₱ 10.00</span>
+                        <div class="d-flex align-items-center justify-content-between">
+                          <div class="input-group product-qty">
+                              <span class="input-group-btn">
+                                  <button type="button" class="quantity-left-minus btn btn-danger btn-number" data-type="minus">
+                                    <svg width="16" height="16"><use xlink:href="#minus"></use></svg>
+                                  </button>
+                              </span>
+                              <input type="text" id="quantity" name="quantity" class="form-control input-number" value="1">
+                              <span class="input-group-btn">
+                                  <button type="button" class="quantity-right-plus btn btn-success btn-number" data-type="plus">
+                                      <svg width="16" height="16"><use xlink:href="#plus"></use></svg>
+                                  </button>
+                              </span>
+                          </div>
+                          <a href="#" class="nav-link add-to-cart" data-id="pandecoco" data-name="Pan De Coco" data-price="10">Add to Cart</a>
+
+                        </div>
+                      </div>
+                    </div>
+
+                     <div class="col">
+                      <div class="product-item">
+                        <a href="#" class="btn-wishlist"><svg width="24" height="24"><use xlink:href="#heart"></use></svg></a>
+                        <figure>
+                          <a href="index.html" title="Product Title">
+                            <img style="width: 260px; height: 300px; border-radius: 15px;" src="img/buko.jpg"  class="tab-image">
+                          </a>
+                        </figure>
+                        <h3>Buko Pie</h3>
+                        <span class="price">₱ 10.00</span>
+                        <div class="d-flex align-items-center justify-content-between">
+                          <div class="input-group product-qty">
+                              <span class="input-group-btn">
+                                  <button type="button" class="quantity-left-minus btn btn-danger btn-number" data-type="minus">
+                                    <svg width="16" height="16"><use xlink:href="#minus"></use></svg>
+                                  </button>
+                              </span>
+                              <input type="text" id="quantity" name="quantity" class="form-control input-number" value="1">
+                              <span class="input-group-btn">
+                                  <button type="button" class="quantity-right-plus btn btn-success btn-number" data-type="plus">
+                                      <svg width="16" height="16"><use xlink:href="#plus"></use></svg>
+                                  </button>
+                              </span>
+                          </div>
+                          <a href="#" class="nav-link add-to-cart" data-id="bukopie" data-name="Buko Pie" data-price="10">Add to Cart</a>
+
+                        </div>
+                      </div>
+                    </div>
+
+                     <div class="col">
+                      <div class="product-item">
+                        <a href="#" class="btn-wishlist"><svg width="24" height="24"><use xlink:href="#heart"></use></svg></a>
+                        <figure>
+                          <a href="index.html" title="Product Title">
+                            <img style="width: 260px; height: 300px; border-radius: 15px;" src="img/cheeseroll.jpg"  class="tab-image">
+                          </a>
+                        </figure>
+                        <h3>Cheese Roll</h3>
+                        <span class="price">₱ 10.00</span>
+                        <div class="d-flex align-items-center justify-content-between">
+                          <div class="input-group product-qty">
+                              <span class="input-group-btn">
+                                  <button type="button" class="quantity-left-minus btn btn-danger btn-number" data-type="minus">
+                                    <svg width="16" height="16"><use xlink:href="#minus"></use></svg>
+                                  </button>
+                              </span>
+                              <input type="text" id="quantity" name="quantity" class="form-control input-number" value="1">
+                              <span class="input-group-btn">
+                                  <button type="button" class="quantity-right-plus btn btn-success btn-number" data-type="plus">
+                                      <svg width="16" height="16"><use xlink:href="#plus"></use></svg>
+                                  </button>
+                              </span>
+                          </div>
+                          <a href="#" class="nav-link add-to-cart" data-id="cheesebread" data-name="Cheese Bread" data-price="10">Add to Cart</a>
+                        </div>
+                      </div>
+                    </div>
+
+                     <div class="col">
+                      <div class="product-item">
+                        <a href="#" class="btn-wishlist"><svg width="24" height="24"><use xlink:href="#heart"></use></svg></a>
+                        <figure>
+                          <a href="index.html" title="Product Title">
+                            <img style="width: 260px; height: 300px; border-radius: 15px;" src="images/ensaymada.png"  class="tab-image">
+                          </a>
+                        </figure>
+                        <h3>Ensaymada</h3>
+                        <span class="price">₱ 10.00</span>
+                        <div class="d-flex align-items-center justify-content-between">
+                          <div class="input-group product-qty">
+                              <span class="input-group-btn">
+                                  <button type="button" class="quantity-left-minus btn btn-danger btn-number" data-type="minus">
+                                    <svg width="16" height="16"><use xlink:href="#minus"></use></svg>
+                                  </button>
+                              </span>
+                              <input type="text" id="quantity" name="quantity" class="form-control input-number" value="1">
+                              <span class="input-group-btn">
+                                  <button type="button" class="quantity-right-plus btn btn-success btn-number" data-type="plus">
+                                      <svg width="16" height="16"><use xlink:href="#plus"></use></svg>
+                                  </button>
+                              </span>
+                          </div>
+                          <a href="#" class="nav-link add-to-cart" data-id="ensaymada" data-name="Ensaymada" data-price="10">Add to Cart</a>
+
+                        </div>
+                      </div>
+                    </div>
+
+
+
+
+                  
+                    <div class="col">
+                      <div class="product-item">
+                        <a href="#" class="btn-wishlist"><svg width="24" height="24"><use xlink:href="#heart"></use></svg></a>
+                        <figure>
+                          <a href="index.html" title="Product Title">
+                            <img style="width: 260px; height: 300px; border-radius: 15px;" src="img/pandesal.jpg"  class="tab-image">
+                          </a>
+                        </figure>
+                        <h3>Pandesal</h3>
+                        <span class="price">₱ 5.00</span>
+                        <div class="d-flex align-items-center justify-content-between">
+                          <div class="input-group product-qty">
+                              <span class="input-group-btn">
+                                  <button type="button" class="quantity-left-minus btn btn-danger btn-number" data-type="minus">
+                                    <svg width="16" height="16"><use xlink:href="#minus"></use></svg>
+                                  </button>
+                              </span>
+                              <input type="text" id="quantity" name="quantity" class="form-control input-number" value="1">
+                              <span class="input-group-btn">
+                                  <button type="button" class="quantity-right-plus btn btn-success btn-number" data-type="plus">
+                                      <svg width="16" height="16"><use xlink:href="#plus"></use></svg>
+                                  </button>
+                              </span>
+                          </div>
+                          <a href="#" class="nav-link add-to-cart" data-id="pandesal" data-name="Pandesal" data-price="5">Add to Cart</a>
+
+                        </div>
+                      </div>
+                    </div>
+
+                      <div class="col">
+                      <div class="product-item">
+                        <a href="#" class="btn-wishlist"><svg width="24" height="24"><use xlink:href="#heart"></use></svg></a>
+                        <figure>
+                          <a href="index.html" title="Product Title">
+                            <img style="width: 260px; height: 300px; border-radius: 15px;" src="img/images.jpg"  class="tab-image">
+                          </a>
+                        </figure>
+                        <h3>Spanish</h3>
+                        <span class="price">₱ 10.00</span>
+                        <div class="d-flex align-items-center justify-content-between">
+                          <div class="input-group product-qty">
+                              <span class="input-group-btn">
+                                  <button type="button" class="quantity-left-minus btn btn-danger btn-number" data-type="minus">
+                                    <svg width="16" height="16"><use xlink:href="#minus"></use></svg>
+                                  </button>
+                              </span>
+                              <input type="text" id="quantity" name="quantity" class="form-control input-number" value="1">
+                              <span class="input-group-btn">
+                                  <button type="button" class="quantity-right-plus btn btn-success btn-number" data-type="plus">
+                                      <svg width="16" height="16"><use xlink:href="#plus"></use></svg>
+                                  </button>
+                              </span>
+                          </div>
+                          <a href="#" class="nav-link add-to-cart" data-id="spanishbread" data-name="Spanish" data-price="10">Add to Cart</a>
+
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col">
+                      <div class="product-item">
+                        <a href="#" class="btn-wishlist"><svg width="24" height="24"><use xlink:href="#heart"></use></svg></a>
+                        <figure>
+                          <a href="index.html" title="Product Title">
+                            <img style="width: 260px; height: 300px; border-radius: 15px;" src="img/pandecoco.jpg"  class="tab-image">
+                          </a>
+                        </figure>
+                        <h3>Pan De Coco</h3>
+                        <span class="price">₱ 10.00</span>
+                        <div class="d-flex align-items-center justify-content-between">
+                          <div class="input-group product-qty">
+                              <span class="input-group-btn">
+                                  <button type="button" class="quantity-left-minus btn btn-danger btn-number" data-type="minus">
+                                    <svg width="16" height="16"><use xlink:href="#minus"></use></svg>
+                                  </button>
+                              </span>
+                              <input type="text" id="quantity" name="quantity" class="form-control input-number" value="1">
+                              <span class="input-group-btn">
+                                  <button type="button" class="quantity-right-plus btn btn-success btn-number" data-type="plus">
+                                      <svg width="16" height="16"><use xlink:href="#plus"></use></svg>
+                                  </button>
+                              </span>
+                          </div>
+                          <a href="#" class="nav-link add-to-cart" data-id="pandecoco" data-name="Pan De Coco" data-price="10">Add to Cart</a>
+
+                        </div>
+                      </div>
+                    </div>
+
+                     <div class="col">
+                      <div class="product-item">
+                        <a href="#" class="btn-wishlist"><svg width="24" height="24"><use xlink:href="#heart"></use></svg></a>
+                        <figure>
+                          <a href="index.html" title="Product Title">
+                            <img style="width: 260px; height: 300px; border-radius: 15px;" src="img/buko.jpg"  class="tab-image">
+                          </a>
+                        </figure>
+                        <h3>Buko Pie</h3>
+                        <span class="price">₱ 10.00</span>
+                        <div class="d-flex align-items-center justify-content-between">
+                          <div class="input-group product-qty">
+                              <span class="input-group-btn">
+                                  <button type="button" class="quantity-left-minus btn btn-danger btn-number" data-type="minus">
+                                    <svg width="16" height="16"><use xlink:href="#minus"></use></svg>
+                                  </button>
+                              </span>
+                              <input type="text" id="quantity" name="quantity" class="form-control input-number" value="1">
+                              <span class="input-group-btn">
+                                  <button type="button" class="quantity-right-plus btn btn-success btn-number" data-type="plus">
+                                      <svg width="16" height="16"><use xlink:href="#plus"></use></svg>
+                                  </button>
+                              </span>
+                          </div>
+                          <a href="#" class="nav-link add-to-cart" data-id="bukopie" data-name="Buko Pie" data-price="10">Add to Cart</a>
+
+                        </div>
+                      </div>
+                    </div>
+
+                     <div class="col">
+                      <div class="product-item">
+                        <a href="#" class="btn-wishlist"><svg width="24" height="24"><use xlink:href="#heart"></use></svg></a>
+                        <figure>
+                          <a href="index.html" title="Product Title">
+                            <img style="width: 260px; height: 300px; border-radius: 15px;" src="img/cheeseroll.jpg"  class="tab-image">
+                          </a>
+                        </figure>
+                        <h3>Cheese Roll</h3>
+                        <span class="price">₱ 10.00</span>
+                        <div class="d-flex align-items-center justify-content-between">
+                          <div class="input-group product-qty">
+                              <span class="input-group-btn">
+                                  <button type="button" class="quantity-left-minus btn btn-danger btn-number" data-type="minus">
+                                    <svg width="16" height="16"><use xlink:href="#minus"></use></svg>
+                                  </button>
+                              </span>
+                              <input type="text" id="quantity" name="quantity" class="form-control input-number" value="1">
+                              <span class="input-group-btn">
+                                  <button type="button" class="quantity-right-plus btn btn-success btn-number" data-type="plus">
+                                      <svg width="16" height="16"><use xlink:href="#plus"></use></svg>
+                                  </button>
+                              </span>
+                          </div>
+                          <a href="#" class="nav-link add-to-cart" data-id="cheesebread" data-name="Cheese Bread" data-price="10">Add to Cart</a>
+                        </div>
+                      </div>
+                    </div>
+
+
+                       <div class="col">
+                      <div class="product-item">
+                        <a href="#" class="btn-wishlist"><svg width="24" height="24"><use xlink:href="#heart"></use></svg></a>
+                        <figure>
+                          <a href="index.html" title="Product Title">
+                            <img style="width: 260px; height: 300px; border-radius: 15px;" src="img/cheeseroll.jpg"  class="tab-image">
+                          </a>
+                        </figure>
+                        <h3>Cheese Roll</h3>
+                        <span class="price">₱ 10.00</span>
+                        <div class="d-flex align-items-center justify-content-between">
+                          <div class="input-group product-qty">
+                              <span class="input-group-btn">
+                                  <button type="button" class="quantity-left-minus btn btn-danger btn-number" data-type="minus">
+                                    <svg width="16" height="16"><use xlink:href="#minus"></use></svg>
+                                  </button>
+                              </span>
+                              <input type="text" id="quantity" name="quantity" class="form-control input-number" value="1">
+                              <span class="input-group-btn">
+                                  <button type="button" class="quantity-right-plus btn btn-success btn-number" data-type="plus">
+                                      <svg width="16" height="16"><use xlink:href="#plus"></use></svg>
+                                  </button>
+                              </span>
+                          </div>
+                          <a href="#" class="nav-link add-to-cart" data-id="cheesebread" data-name="Cheese Bread" data-price="10">Add to Cart</a>
+                        </div>
+                      </div>
+                    </div>
+
+                       <div class="col">
+                      <div class="product-item">
+                        <a href="#" class="btn-wishlist"><svg width="24" height="24"><use xlink:href="#heart"></use></svg></a>
+                        <figure>
+                          <a href="index.html" title="Product Title">
+                            <img style="width: 260px; height: 300px; border-radius: 15px;" src="img/cheeseroll.jpg"  class="tab-image">
+                          </a>
+                        </figure>
+                        <h3>Cheese Roll</h3>
+                        <span class="price">₱ 10.00</span>
+                        <div class="d-flex align-items-center justify-content-between">
+                          <div class="input-group product-qty">
+                              <span class="input-group-btn">
+                                  <button type="button" class="quantity-left-minus btn btn-danger btn-number" data-type="minus">
+                                    <svg width="16" height="16"><use xlink:href="#minus"></use></svg>
+                                  </button>
+                              </span>
+                              <input type="text" id="quantity" name="quantity" class="form-control input-number" value="1">
+                              <span class="input-group-btn">
+                                  <button type="button" class="quantity-right-plus btn btn-success btn-number" data-type="plus">
+                                      <svg width="16" height="16"><use xlink:href="#plus"></use></svg>
+                                  </button>
+                              </span>
+                          </div>
+                          <a href="#" class="nav-link add-to-cart" data-id="cheesebread" data-name="Cheese Bread" data-price="10">Add to Cart</a>
+                        </div>
+                      </div>
+                    </div>
+
+                       <div class="col">
+                      <div class="product-item">
+                        <a href="#" class="btn-wishlist"><svg width="24" height="24"><use xlink:href="#heart"></use></svg></a>
+                        <figure>
+                          <a href="index.html" title="Product Title">
+                            <img style="width: 260px; height: 300px; border-radius: 15px;" src="img/cheeseroll.jpg"  class="tab-image">
+                          </a>
+                        </figure>
+                        <h3>Cheese Roll</h3>
+                        <span class="price">₱ 10.00</span>
+                        <div class="d-flex align-items-center justify-content-between">
+                          <div class="input-group product-qty">
+                              <span class="input-group-btn">
+                                  <button type="button" class="quantity-left-minus btn btn-danger btn-number" data-type="minus">
+                                    <svg width="16" height="16"><use xlink:href="#minus"></use></svg>
+                                  </button>
+                              </span>
+                              <input type="text" id="quantity" name="quantity" class="form-control input-number" value="1">
+                              <span class="input-group-btn">
+                                  <button type="button" class="quantity-right-plus btn btn-success btn-number" data-type="plus">
+                                      <svg width="16" height="16"><use xlink:href="#plus"></use></svg>
+                                  </button>
+                              </span>
+                          </div>
+                          <a href="#" class="nav-link add-to-cart" data-id="cheesebread" data-name="Cheese Bread" data-price="10">Add to Cart</a>
+                        </div>
+                      </div>
+                    </div>
+
+
+                   
+
+                  </div>
+                  <!-- / product-grid -->
+                  
+                </div>
+
+               
+               
+                
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+   
+
+   
+
+    <section id="contact" class="py-5">
+      <div class="container-fluid">
+
+        <div class="bg-secondary py-5 my-5 rounded-5" style="background: url('images/bg-leaves-img-pattern.png') no-repeat;">
+          <div class="container my-5">
+            <div class="row">
+              <div class="col-md-6 p-5">
+                <div class="section-header">
+                  <h2 class="section-title display-4">Get <span class="text-primary">Get 20% <br></span>Off Your First Advance Order!</h2>
+                </div>
+                <p>Place an advance order for our delicious breads and get 20% off your first purchase! Fill in your details and we'll get in touch to confirm your order.</p>
+              </div>
+             <div class="col-md-6 p-5">
+   <form >
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label for="name" class="form-label">Full Name</label>
+        <input type="text" class="form-control form-control-lg" id="1" placeholder="Full Name">
+      </div>
+      <div class="col-md-6 mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input type="email" class="form-control form-control-lg" id="2" placeholder="Email">
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <label for="phone" class="form-label">Phone Number</label>
+        <input type="text" class="form-control form-control-lg" id="3" placeholder="Phone No.">
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <label for="phone" class="form-label">Address</label>
+        <input type="text" class="form-control form-control-lg" id="4" placeholder="Phone No.">
+      </div>
+      <div class="col-md-6 mb-3">
+        <label for="bread" class="form-label">Bread Type</label>
+        <input type="text" class="form-control form-control-lg" id="5" placeholder="e.g. Ensaymada">
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <label for="quantity" class="form-label">Quantity</label>
+        <input type="number" class="form-control form-control-lg" id="6" placeholder="e.g. 5">
+      </div>
+      <div class="col-md-6 mb-3">
+        <label for="date" class="form-label">Date Needed</label>
+        <input type="date" class="form-control form-control-lg" id="7">
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <label for="method" class="form-label">Delivery or Pickup</label>
+        <input type="text" class="form-control form-control-lg" id="8" placeholder="Delivery / Pickup">
+      </div>
+      <div class="col-md-6 mb-3">
+        <label for="message" class="form-label">Message (Optional)</label>
+        <textarea type="area" class="form-control form-control-lg" id="9" placeholder="Your message..."></textarea>
+      </div>
+    </div>
+
+    <div class="d-grid mt-4">
+      <button type="submit" id="save" class="btn btn-dark btn-lg">Submit</button>
+    </div>
+  </form>
+</div>
+              
+            </div>
+            
+          </div>
+        </div>
+        
+      </div>
+    </section>
+
+   
+
+    
+
+   
+
+    
+
+    
+
+    <section id="about" class="py-5">
+      <div class="container-fluid">
+        <div class="row row-cols-1 row-cols-sm-3 row-cols-lg-5">
+          <div class="col">
+            <div class="card mb-3 border-0">
+              <div class="row">
+                <div class="col-md-2 text-dark">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M21.5 15a3 3 0 0 0-1.9-2.78l1.87-7a1 1 0 0 0-.18-.87A1 1 0 0 0 20.5 4H6.8l-.33-1.26A1 1 0 0 0 5.5 2h-2v2h1.23l2.48 9.26a1 1 0 0 0 1 .74H18.5a1 1 0 0 1 0 2h-13a1 1 0 0 0 0 2h1.18a3 3 0 1 0 5.64 0h2.36a3 3 0 1 0 5.82 1a2.94 2.94 0 0 0-.4-1.47A3 3 0 0 0 21.5 15Zm-3.91-3H9L7.34 6H19.2ZM9.5 20a1 1 0 1 1 1-1a1 1 0 0 1-1 1Zm8 0a1 1 0 1 1 1-1a1 1 0 0 1-1 1Z"/></svg>
+                </div>
+                <div class="col-md-10">
+                  <div class="card-body p-0">
+                    <h5>Free delivery</h5>
+                    <p class="card-text">Enjoy your favorite baked goods from the comfort of your home — no extra charges. Just sit back and let us bring the bakery to your door.</p>
+                  </div>
+                </div>
+              </div>
+              </div>
+          </div>
+          <div class="col">
+            <div class="card mb-3 border-0">
+              <div class="row">
+                <div class="col-md-2 text-dark">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M19.63 3.65a1 1 0 0 0-.84-.2a8 8 0 0 1-6.22-1.27a1 1 0 0 0-1.14 0a8 8 0 0 1-6.22 1.27a1 1 0 0 0-.84.2a1 1 0 0 0-.37.78v7.45a9 9 0 0 0 3.77 7.33l3.65 2.6a1 1 0 0 0 1.16 0l3.65-2.6A9 9 0 0 0 20 11.88V4.43a1 1 0 0 0-.37-.78ZM18 11.88a7 7 0 0 1-2.93 5.7L12 19.77l-3.07-2.19A7 7 0 0 1 6 11.88v-6.3a10 10 0 0 0 6-1.39a10 10 0 0 0 6 1.39Zm-4.46-2.29l-2.69 2.7l-.89-.9a1 1 0 0 0-1.42 1.42l1.6 1.6a1 1 0 0 0 1.42 0L15 11a1 1 0 0 0-1.42-1.42Z"/></svg>
+                </div>
+                <div class="col-md-10">
+                  <div class="card-body p-0">
+                    <h5>100% secure payment</h5>
+                    <p class="card-text">Order with confidence. Our payment system is encrypted and secure, ensuring your information is always protected.</p>
+                  </div>
+                </div>
+              </div>
+              </div>
+          </div>
+          <div class="col">
+            <div class="card mb-3 border-0">
+              <div class="row">
+                <div class="col-md-2 text-dark">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M22 5H2a1 1 0 0 0-1 1v4a3 3 0 0 0 2 2.82V22a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-9.18A3 3 0 0 0 23 10V6a1 1 0 0 0-1-1Zm-7 2h2v3a1 1 0 0 1-2 0Zm-4 0h2v3a1 1 0 0 1-2 0ZM7 7h2v3a1 1 0 0 1-2 0Zm-3 4a1 1 0 0 1-1-1V7h2v3a1 1 0 0 1-1 1Zm10 10h-4v-2a2 2 0 0 1 4 0Zm5 0h-3v-2a4 4 0 0 0-8 0v2H5v-8.18a3.17 3.17 0 0 0 1-.6a3 3 0 0 0 4 0a3 3 0 0 0 4 0a3 3 0 0 0 4 0a3.17 3.17 0 0 0 1 .6Zm2-11a1 1 0 0 1-2 0V7h2ZM4.3 3H20a1 1 0 0 0 0-2H4.3a1 1 0 0 0 0 2Z"/></svg>
+                </div>
+                <div class="col-md-10">
+                  <div class="card-body p-0">
+                    <h5>Quality guarantee</h5>
+                    <p class="card-text">We bake with the finest ingredients, ensuring freshness and flavor in every order. Your satisfaction is our top priority.</p>
+                  </div>
+                </div>
+              </div>
+              </div>
+          </div>
+          <div class="col">
+            <div class="card mb-3 border-0">
+              <div class="row">
+                <div class="col-md-2 text-dark">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M12 8.35a3.07 3.07 0 0 0-3.54.53a3 3 0 0 0 0 4.24L11.29 16a1 1 0 0 0 1.42 0l2.83-2.83a3 3 0 0 0 0-4.24A3.07 3.07 0 0 0 12 8.35Zm2.12 3.36L12 13.83l-2.12-2.12a1 1 0 0 1 0-1.42a1 1 0 0 1 1.41 0a1 1 0 0 0 1.42 0a1 1 0 0 1 1.41 0a1 1 0 0 1 0 1.42ZM12 2A10 10 0 0 0 2 12a9.89 9.89 0 0 0 2.26 6.33l-2 2a1 1 0 0 0-.21 1.09A1 1 0 0 0 3 22h9a10 10 0 0 0 0-20Zm0 18H5.41l.93-.93a1 1 0 0 0 0-1.41A8 8 0 1 1 12 20Z"/></svg>
+                </div>
+                <div class="col-md-10">
+                  <div class="card-body p-0">
+                    <h5>guaranteed savings</h5>
+                    <p class="card-text">Great taste doesn't have to come at a high price. We offer competitive prices and seasonal discounts so you can indulge more for less.</p>
+                  </div>
+                </div>
+              </div>
+              </div>
+          </div>
+          <div class="col">
+            <div class="card mb-3 border-0">
+              <div class="row">
+                <div class="col-md-2 text-dark">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M18 7h-.35A3.45 3.45 0 0 0 18 5.5a3.49 3.49 0 0 0-6-2.44A3.49 3.49 0 0 0 6 5.5A3.45 3.45 0 0 0 6.35 7H6a3 3 0 0 0-3 3v2a1 1 0 0 0 1 1h1v6a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-6h1a1 1 0 0 0 1-1v-2a3 3 0 0 0-3-3Zm-7 13H8a1 1 0 0 1-1-1v-6h4Zm0-9H5v-1a1 1 0 0 1 1-1h5Zm0-4H9.5A1.5 1.5 0 1 1 11 5.5Zm2-1.5A1.5 1.5 0 1 1 14.5 7H13ZM17 19a1 1 0 0 1-1 1h-3v-7h4Zm2-8h-6V9h5a1 1 0 0 1 1 1Z"/></svg>
+                </div>
+                <div class="col-md-10">
+                  <div class="card-body p-0">
+                    <h5>Daily offers</h5>
+                    <p class="card-text">There’s always something sweet in store! Check in regularly for new promotions, exclusive deals, and limited-time offers.</p>
+                  </div>
+                </div>
+              </div>
+              </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <div id="footer-bottom">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-md-6 copyright">
+            <p>© 2025 Bakery. All rights reserved.</p>
+          </div>
+        
+        </div>
+      </div>
+    </div>
+    <script src="js/jquery-1.11.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ENjdO4Dr2bkBIFxQpeoTz1HIcje39Wm4jDKdf19U8gI4ddQ3GYNS7NTKfAdVQSZe" crossorigin="anonymous"></script>
+    <script src="js/plugins.js"></script>
+    <script src="js/script.js"></script>
+    
+
+
+   <script>
+     $(document).ready(function () {
+  // Handle checkout
+  $("#submit").click(function (event) {
+    event.preventDefault();
+
+    const fullName = $("#fullname").val().trim();
+    const address = $("#address").val().trim();
+    const phone = $("#phone").val().trim();
+    const email = $("#email").val().trim();
+
+    const rows = $("#cart-table-body tr");
+    const items = [];
+
+    rows.each(function () {
+      const $cells = $(this).find("td");
+
+      const name = $cells.eq(1).text().trim(); // Name (2nd column)
+      const price = $cells.eq(2).text().replace("₱", "").trim(); // Price (3rd column)
+      const quantity = parseInt($cells.eq(3).text().trim(), 10); // Qty (4th column)
+      const subtotal = (parseFloat(price) * quantity).toFixed(2); // Calculated
+
+
+      if (quantity > 0) {
+        items.push({ name, price, quantity, subtotal });
+      }
+    });
+
+    if (!fullName || !address || !phone || !email || items.length === 0) {
+      alert("Please complete all fields and add at least one item.");
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append("fullname", fullName);
+    formData.append("address", address);
+    formData.append("phone", phone);
+    formData.append("email", email);
+    formData.append("items", JSON.stringify(items));
+
+    $.ajax({
+  type: "POST",
+  url: "php/save_orders.php",
+  data: formData,
+  processData: false,
+  contentType: false,
+  success: function (response) {
+    try {
+      const result = JSON.parse(response);
+      if (result.status == 1) {
+        alert("Order saved successfully!");
+
+        // Clear fields
+        $("#fullname, #address, #phone, #email").val("");
+        $("#cart-table-body").empty();
+        $("#grand-total").text("₱0.00");
+        localStorage.removeItem("cart");
+
+        // ✅ Auto reload the page
+        window.location = "index.html";
+      } else {
+        alert("Failed to save order: " + result.message);
+      }
+    } catch (e) {
+      console.error("Unexpected server response:", response);
+      alert("Unexpected response from server.");
+    }
+  },
+  error: function (xhr, status, error) {
+    alert("AJAX error: " + error);
+  }
+});
+  });
+    });
+
+
+
+
+
+    $(document).ready(function () {
+ 
+
+  $("#save").click(function(){
+    
+
+                     var a= $("#1").val();
+                     var b= $("#2").val();
+                     var c= $("#3").val();
+                     var d= $("#4").val();
+                     var e= $("#5").val();
+                     var f= $("#6").val();
+                     var g= $("#7").val();
+                     var h= $("#8").val();
+                     var i= $("#9").val();
+                    
+              
+
+                   
+                   
+
+
+                    
+                    if (a.length > 0){
+
+                      
+                        reservation(a,b,c,d,e,f,g,h,i);
+
+                      
+                    }
+
+                    else{
+
+                    alert("Please fill out fields!");
+                    }
+
+                            
+                          });
+
+
+    
+function   reservation(a,b,c,d,e,f,g,h,i){
+
+                  $.ajax({
+                  type: "POST",
+                  url: "php/save_message.php",
+                  dataType: "json",
+                  data: {
+                      a:a,
+                      b:b,
+                      c:c,
+                      d:d,
+                      e:e,
+                      f:f,
+                      g:g,
+                      h:h,
+                      i:i,
+             
+       
+                                     
+                            },
+                        
+                            success: function(result) {
+                            var _res = result;
+                              if (_res.status == 1){
+
+                                  alert("Successfully Saved!")
+                                  window.location = "index.html";
+
+                           
+                              } else if(_res.status == 2){
+                                    alert("Successfully Booked!");
+                                  
+                              
+                          
+                           
+                              }
+                              
+                            }
+                          
+                             
+
+                          });
+                        }
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  const addButtons = document.querySelectorAll(".add-to-cart");
+  const cartCount = document.querySelector(".cart-count");
+  const cartTableBody = document.getElementById("cart-table-body");
+  const grandTotalCell = document.getElementById("grand-total");
+
+  let cart = {};
+  let sn = 1;
+
+  addButtons.forEach((button) => {
+    button.addEventListener("click", (e) => {
+      e.preventDefault();
+
+      const confirmAdd = confirm("Are you sure you want to add this to your cart?");
+    if (!confirmAdd) return;
+
+      const productItem = button.closest(".product-item");
+      const name = button.getAttribute("data-name");
+      const price = parseFloat(button.getAttribute("data-price"));
+      const qtyInput = productItem.querySelector('input[name="quantity"]');
+      const quantity = parseInt(qtyInput.value);
+
+      // Validate price and quantity
+      if (isNaN(price) || isNaN(quantity) || quantity <= 0) {
+        alert("Please enter a valid quantity greater than 0.");
+        return;
+      }
+
+      const imgEl = productItem.querySelector("img");
+      const imageUrl = imgEl ? imgEl.getAttribute("src") : "";
+
+      const uniqueId = `${name}-${imageUrl}`.replace(/[^a-zA-Z0-9]/g, "_");
+
+      if (cart[uniqueId]) {
+        // Update existing item
+        cart[uniqueId].qty += quantity;
+        cart[uniqueId].total = cart[uniqueId].qty * price;
+
+        const row = document.getElementById(`row-${uniqueId}`);
+        row.querySelector(".cart-qty").textContent = cart[uniqueId].qty;
+        row.querySelector(".cart-total").textContent = `₱${cart[uniqueId].total.toFixed(2)}`;
+      } else {
+        // Add new item
+        cart[uniqueId] = {
+          sn: sn++,
+          name,
+          price,
+          qty: quantity,
+          total: price * quantity,
+          imageUrl,
+        };
+
+        const newRow = document.createElement("tr");
+        newRow.id = `row-${uniqueId}`;
+        newRow.innerHTML = `
+          <td><img src="${imageUrl}" alt="${name}" width="50"/></td>
+          <td>${name}</td>
+          <td>₱${price.toFixed(2)}</td>
+          <td class="cart-qty">${cart[uniqueId].qty}</td>
+          
+          <td><button class="delete-btn" onclick="removeFromCart('${uniqueId}')">Delete</button></td>
+        `;
+        cartTableBody.appendChild(newRow);
+      }
+
+      updateCartDisplay();
+    });
+  });
+
+  function updateCartDisplay() {
+    const totalItems = Object.values(cart).reduce((sum, item) => sum + item.qty, 0);
+    const totalPrice = Object.values(cart).reduce((sum, item) => sum + item.total, 0);
+
+    console.log("Updating cart display. Total items:", totalItems, "Total price:", totalPrice);
+
+    if (grandTotalCell) {
+      grandTotalCell.textContent = `₱${totalPrice.toFixed(2)}`;
+    } else {
+      console.error("Grand total cell not found in the DOM.");
+    }
+
+    if (cartCount) {
+      cartCount.textContent = totalItems;
+    }
+  }
+
+  window.removeFromCart = function (id) {
+    const confirmDelete = confirm("Are you sure you want to remove this item from your cart?");
+  if (!confirmDelete) return;
+
+    if (cart[id]) {
+      document.getElementById(`row-${id}`).remove();
+      delete cart[id];
+      updateCartDisplay();
+    }
+  };
+</script>
+
+
+
+
+  </body>
+</html>
